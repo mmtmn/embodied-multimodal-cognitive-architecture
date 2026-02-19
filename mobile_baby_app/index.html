@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>PNN Baby Body</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/app/styles.css" />
+  </head>
+  <body>
+    <div class="bg-shape bg-shape-a"></div>
+    <div class="bg-shape bg-shape-b"></div>
+    <main class="app-shell">
+      <header class="topbar">
+        <h1>PNN Baby Body</h1>
+        <div id="status" class="status status-off">offline</div>
+      </header>
+
+      <section class="card camera-card">
+        <div class="card-head">
+          <h2>Body Sensors</h2>
+          <div class="chip" id="mic-chip">mic: 0.00</div>
+        </div>
+        <video id="video" playsinline autoplay muted></video>
+        <canvas id="frame-canvas" width="16" height="16"></canvas>
+        <div class="button-row">
+          <button id="btn-connect">Connect</button>
+          <button id="btn-sensors">Start Sensors</button>
+          <button id="btn-stop">Stop Sensors</button>
+        </div>
+      </section>
+
+      <section class="card voice-card">
+        <div class="card-head">
+          <h2>Voice</h2>
+          <label class="switch">
+            <input type="checkbox" id="speak-toggle" checked />
+            <span>speak back</span>
+          </label>
+        </div>
+        <p id="heard" class="heard">heard: ...</p>
+        <div class="button-row">
+          <button id="btn-stt-start">Start Listening</button>
+          <button id="btn-stt-stop">Stop Listening</button>
+        </div>
+        <div class="input-row">
+          <input id="typed-input" type="text" placeholder="type text to teach/trigger" />
+          <button id="btn-send-text">Send</button>
+        </div>
+      </section>
+
+      <section class="card action-card">
+        <div class="card-head">
+          <h2>Agent Output</h2>
+          <div id="step-chip" class="chip">step: 0</div>
+        </div>
+        <p id="action-line" class="action-line">action: -</p>
+        <p id="say-line" class="say-line">say: ...</p>
+        <p id="stats-line" class="stats-line">reward_ema: 0.0 | total: 0.0</p>
+      </section>
+
+      <section class="card teach-card">
+        <div class="card-head">
+          <h2>Teach</h2>
+          <div class="chip" id="last-reward-chip">last reward: 0</div>
+        </div>
+        <div class="button-row">
+          <button class="good" data-reward="1">Good (+1)</button>
+          <button class="neutral" data-reward="0">Neutral (0)</button>
+          <button class="bad" data-reward="-1">Bad (-1)</button>
+        </div>
+        <p class="hint">Demo action (optional): tap an action button then reward.</p>
+        <div id="demo-grid" class="demo-grid"></div>
+        <div class="button-row">
+          <button id="btn-save">Save Brain</button>
+          <button id="btn-reset">Reset Brain</button>
+        </div>
+      </section>
+    </main>
+    <script src="/app/app.js"></script>
+  </body>
+  </html>
+
